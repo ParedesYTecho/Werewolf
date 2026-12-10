@@ -83,7 +83,15 @@ The [role encyclopedia](https://werewolfdashboard.vercel.app/en/roles) covers th
 
 The [dashboard](https://werewolfdashboard.vercel.app/dashboard) signs in with Discord. You pick a server first, and you can star favorites or jump back to the last one you visited. For each server, everyone sees their summary, statistics, game history, achievements, leaderboard and profile. The history groups games by day, and each game has a summary built only from what was saved. When a duration is an estimate, it is marked with "≈" and left out of the averages. The look matches the website, with a night and a day mode.
 
-Server admins also see the server's summary, statistics, reports and audit log, and can change settings from the browser, including the game channel, a ping role for `/mention`, a "Playing" role during games, win-streak roles, muting eliminated players, locking the channel while voting, and optional UnbelievaBoat coin rewards.
+Server admins also see the server's summary, statistics, reports and audit log, and can change settings from the browser:
+
+- choose the game channel and a role that `/mention` pings when a game is about to start;
+- give a "Playing" role during the game, and roles for win streaks;
+- mute eliminated players in the channel;
+- lock the channel during the vote and, if they turn it on, during the night;
+- turn on coin rewards with UnbelievaBoat.
+
+To manage roles, the bot's own role has to sit above the ones it assigns.
 
 ## Get started
 
@@ -91,7 +99,29 @@ Server admins also see the server's summary, statistics, reports and audit log, 
 2. Type `/help` to see the commands.
 3. Open a game with `/start`.
 
-The bot does not ask for the Administrator permission. For the `ww!` prefix it uses the privileged Message Content intent, only to recognise commands; it does not store message text. See the [privacy policy](https://werewolfdashboard.vercel.app/en/privacy) and the [terms](https://werewolfdashboard.vercel.app/en/terms).
+<details>
+<summary>Which permissions does the bot ask for?</summary>
+
+It does not ask for Administrator.
+
+- **View channels, send messages, embed links and read message history.** To run the game and the votes.
+- **Manage roles.** For the "Playing" role, streak roles, muting eliminated players and locking the channel when a phase calls for it.
+- **Manage messages, pin messages and add reactions.** To pin the lobby and the votes, and to answer some commands with a reaction.
+- **Mention @everyone, @here and all roles.** So that `/mention` can ping the configured role even if it is not mentionable.
+- **Send messages in threads.** In case a game is played in a thread.
+
+For the `ww!` prefix, the bot uses the privileged *Message Content* intent. It reads the text only to recognise commands and does not store it.
+
+If the game channel has its own permissions (a private channel, for example), give the bot's role access to it.
+</details>
+
+<details>
+<summary>What data does it keep?</summary>
+
+Discord identifiers (user, server, channels, roles), public names to show in the rankings, game statistics and each server's settings. It does not keep chat messages. If an admin turns on the UnbelievaBoat economy, its token is stored encrypted.
+
+Details are in the [privacy policy](https://werewolfdashboard.vercel.app/en/privacy) and the [terms](https://werewolfdashboard.vercel.app/en/terms). To have your data deleted, or for any question, use the contact on the [website](https://werewolfdashboard.vercel.app/en).
+</details>
 
 ## About the project
 
@@ -111,7 +141,7 @@ Werewolf is live and maintained, with bug fixes and security updates. Published 
 - Fault tolerance: if Discord denies a permission, the game carries on and the bot logs it instead of stopping.
 - Quality: every change goes through a pull request with automated checks (compilation, tests and simulation) before reaching the main branch.
 
-The [technical case](docs/technical-case.md) describes four concrete problems from the project, how they were solved and which limits remain.
+The [technical case](docs/technical-case.md) describes five concrete problems from the project, how they were solved and which limits remain.
 
 <p align="center">
   <img src="assets/brand/app-icon.png" width="56" alt="Werewolf icon: a howling wolf in front of a full moon"><br>

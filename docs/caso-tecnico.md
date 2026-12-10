@@ -2,7 +2,7 @@
 
 [Volver al README](../README.md) · [English](technical-case.md)
 
-Werewolf es un bot de Discord para jugar a Hombres Lobo sin narrador, con un dashboard web y una base de datos compartida. El código es privado. Este texto cuenta cuatro problemas reales del proyecto, cómo se abordaron y qué límites quedan. No publica cifras de uso.
+Werewolf es un bot de Discord para jugar a Hombres Lobo sin narrador, con un dashboard web y una base de datos compartida. El código es privado. Este texto cuenta cinco problemas reales del proyecto, cómo se abordaron y qué límites quedan. No publica cifras de uso.
 
 ## Arquitectura en pocas líneas
 
@@ -46,6 +46,19 @@ La solución es concederle ese permiso en el canal antes de cerrarlo. Si Discord
 ## 4. Identificadores de Discord y JavaScript
 
 Los identificadores de Discord superan el mayor entero que JavaScript representa con exactitud (2^53). Leerlos con un análisis JSON normal los redondea y apunta a otro servidor o usuario. El dashboard trata esos valores como cadenas de principio a fin, con lecturas y escrituras que conservan el valor exacto.
+
+## 5. Una memoria que solo crecía
+
+En los gráficos del hosting, el bot pasó de 226 a 478 MB en tres días. El límite del plan son 512: al llegar ahí, el proceso se reinicia y corta la partida que haya en marcha.
+
+Los primeros sospechosos eran los mensajes de Discord y la caché de miembros. Un banco de pruebas con 46 000 miembros simulados y 100 000 mensajes los descartó: la memoria no se movía. El mismo banco, con las consultas que el bot hace a la base de datos cada pocos segundos, sí la hacía crecer, pero solo con la versión exacta de Python del hosting (3.14.3):
+
+| 4000 consultas | Python 3.14.3 | Python 3.14.6 |
+|---|---|---|
+| Memoria al empezar | 118 MB | 118 MB |
+| Memoria al acabar | 145 MB y subiendo | 121 MB, estable |
+
+Python 3.14 estrenó un recolector de basura incremental que sus autores retiraron en la 3.14.5 por este motivo. Cada consulta deja objetos que se apuntan entre sí, y ese recolector no llegaba a liberarlos. El hosting elegía la versión por su cuenta; ahora la fija un archivo del repositorio, que también usan las comprobaciones automáticas.
 
 ## Pruebas e integración continua
 
