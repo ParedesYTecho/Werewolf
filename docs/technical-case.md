@@ -2,7 +2,7 @@
 
 [Back to README](../README.en.md) · [Español](caso-tecnico.md)
 
-Werewolf is a Discord bot for playing the social-deduction game Werewolf without a human narrator, with a web dashboard and a shared database. The source code is private. This page describes four real problems from the project, how they were handled, and what is still open. It publishes no usage figures.
+Werewolf is a Discord bot for playing the social-deduction game Werewolf without a human narrator, with a web dashboard and a shared database. The source code is private. This page describes four real problems from the project, how they were handled, and which limits remain. It publishes no usage figures.
 
 ## Architecture in brief
 
@@ -55,7 +55,6 @@ The rules in the rulebook are written as tests. To check that those tests are wo
 
 What this does not prove: a green test run does not mean the game is fully tested. There are no tests against real Discord, the simulations use heuristic agents, and coverage is not measured.
 
-## What is still open
+## Known limits
 
-- If the bot restarts in the middle of a game, it resumes from the last saved point, One Night included, and tests check this stage by stage. Some things do not come back: a lobby that had not started is lost, and if the restart happens during the day, the debate and the vote start over.
-- Part of the project's legacy test code is still waiting for review.
+If the bot restarts in the middle of a game, it resumes from the last saved point, One Night included, and tests check this stage by stage. Some things do not come back: a lobby that had not started is lost, and if the restart happens during the day, the debate and the vote start over.

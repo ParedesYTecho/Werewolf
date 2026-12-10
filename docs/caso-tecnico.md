@@ -2,7 +2,7 @@
 
 [Volver al README](../README.md) · [English](technical-case.md)
 
-Werewolf es un bot de Discord para jugar a Hombres Lobo sin narrador, con un dashboard web y una base de datos compartida. El código es privado. Este texto cuenta cuatro problemas reales del proyecto, cómo se abordaron y qué sigue abierto. No publica cifras de uso.
+Werewolf es un bot de Discord para jugar a Hombres Lobo sin narrador, con un dashboard web y una base de datos compartida. El código es privado. Este texto cuenta cuatro problemas reales del proyecto, cómo se abordaron y qué límites quedan. No publica cifras de uso.
 
 ## Arquitectura en pocas líneas
 
@@ -55,7 +55,6 @@ Las reglas del reglamento están escritas como pruebas. Para saber si esas prueb
 
 Lo que este conjunto no demuestra: un test en verde no significa que el juego esté completamente probado. No hay pruebas contra Discord real, las simulaciones usan agentes heurísticos y la cobertura no se mide.
 
-## Lo que sigue abierto
+## Límites conocidos
 
-- Si el bot se reinicia en mitad de una partida, la retoma desde el último punto guardado, también en One Night, y hay pruebas que lo comprueban etapa por etapa. Hay cosas que no vuelven: un lobby sin empezar se pierde, y si el reinicio cae en pleno día, el debate y la votación empiezan de nuevo.
-- Parte de las pruebas heredadas del proyecto sigue pendiente de revisión.
+Si el bot se reinicia en mitad de una partida, la retoma desde el último punto guardado, también en One Night, y hay pruebas que lo comprueban etapa por etapa. Hay cosas que no vuelven: un lobby sin empezar se pierde, y si el reinicio cae en pleno día, el debate y la votación empiezan de nuevo.
