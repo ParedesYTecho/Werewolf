@@ -125,7 +125,7 @@ El detalle está en la [política de privacidad](https://werewolfdashboard.verce
 
 ## Sobre el proyecto
 
-Werewolf sigue en desarrollo activo. Las novedades publicadas están en el [historial de cambios](https://werewolfdashboard.vercel.app/cambios), por versiones. La página de [estado del servicio](https://werewolfdashboard.vercel.app/estado) muestra si el bot está conectado a Discord y si responden la base de datos y la web.
+Werewolf funciona y se mantiene: se corrigen fallos y se cuida la seguridad. Los cambios publicados están en el [historial de cambios](https://werewolfdashboard.vercel.app/cambios), por versiones. La página de [estado del servicio](https://werewolfdashboard.vercel.app/estado) muestra si el bot está conectado a Discord y si responden la base de datos y la web.
 
 <p align="center">
   <picture>
@@ -141,7 +141,7 @@ Werewolf sigue en desarrollo activo. Las novedades publicadas están en el [hist
 - Tolerancia a fallos: si a Discord le falta un permiso, la partida sigue y el bot lo registra en vez de detenerse.
 - Calidad: cada cambio pasa por una pull request con comprobaciones automáticas (compilación, pruebas y simulación) antes de entrar en la rama principal.
 
-El [caso técnico](docs/caso-tecnico.md) explica cuatro problemas concretos del proyecto y cómo se resolvieron, incluyendo lo que sigue abierto.
+El [caso técnico](docs/caso-tecnico.md) explica cuatro problemas concretos del proyecto, cómo se resolvieron y qué límites quedan.
 
 <p align="center">
   <img src="assets/brand/app-icon.png" width="56" alt="Icono de Werewolf: lobo aullando ante la luna llena"><br>

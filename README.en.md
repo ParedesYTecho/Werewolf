@@ -95,7 +95,7 @@ The bot does not ask for the Administrator permission. For the `ww!` prefix it u
 
 ## About the project
 
-Werewolf is under active development. Published changes are in the [changelog](https://werewolfdashboard.vercel.app/en/cambios), by version. The [service status](https://werewolfdashboard.vercel.app/en/estado) page shows whether the bot is connected to Discord and whether the database and the website respond.
+Werewolf is live and maintained, with bug fixes and security updates. Published changes are in the [changelog](https://werewolfdashboard.vercel.app/en/cambios), by version. The [service status](https://werewolfdashboard.vercel.app/en/estado) page shows whether the bot is connected to Discord and whether the database and the website respond.
 
 <p align="center">
   <picture>
@@ -111,7 +111,7 @@ Werewolf is under active development. Published changes are in the [changelog](h
 - Fault tolerance: if Discord denies a permission, the game carries on and the bot logs it instead of stopping.
 - Quality: every change goes through a pull request with automated checks (compilation, tests and simulation) before reaching the main branch.
 
-The [technical case](docs/technical-case.md) describes four concrete problems from the project and how they were solved, including what is still open.
+The [technical case](docs/technical-case.md) describes four concrete problems from the project, how they were solved and which limits remain.
 
 <p align="center">
   <img src="assets/brand/app-icon.png" width="56" alt="Werewolf icon: a howling wolf in front of a full moon"><br>
