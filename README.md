@@ -106,7 +106,7 @@ No pide permiso de Administrador.
 
 - **Ver canales, enviar mensajes, insertar enlaces y leer el historial.** Para llevar la partida y las votaciones.
 - **Gestionar roles.** Para el rol «Jugando», los roles por racha, silenciar a los eliminados y cerrar el canal en las fases que lo piden.
-- **Gestionar mensajes, fijar mensajes y añadir reacciones.** Para fijar el lobby y las votaciones y ordenar las reacciones de voto.
+- **Gestionar mensajes, fijar mensajes y añadir reacciones.** Para fijar el lobby y las votaciones y responder con una reacción a algunos comandos.
 - **Mencionar @everyone, @here y todos los roles.** Para que `/mention` pueda avisar al rol configurado aunque no sea mencionable.
 - **Enviar mensajes en hilos.** Por si se juega en un hilo.
 
@@ -141,7 +141,7 @@ Werewolf funciona y se mantiene: se corrigen fallos y se cuida la seguridad. Los
 - Tolerancia a fallos: si a Discord le falta un permiso, la partida sigue y el bot lo registra en vez de detenerse.
 - Calidad: cada cambio pasa por una pull request con comprobaciones automáticas (compilación, pruebas y simulación) antes de entrar en la rama principal.
 
-El [caso técnico](docs/caso-tecnico.md) explica cuatro problemas concretos del proyecto, cómo se resolvieron y qué límites quedan.
+El [caso técnico](docs/caso-tecnico.md) explica cinco problemas concretos del proyecto, cómo se resolvieron y qué límites quedan.
 
 <p align="center">
   <img src="assets/brand/app-icon.png" width="56" alt="Icono de Werewolf: lobo aullando ante la luna llena"><br>
