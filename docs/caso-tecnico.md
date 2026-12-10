@@ -51,7 +51,7 @@ Los identificadores de Discord superan el mayor entero que JavaScript representa
 
 En los gráficos del hosting, el bot pasó de 226 a 478 MB en tres días. El límite del plan son 512: al llegar ahí, el proceso se reinicia y corta la partida que haya en marcha.
 
-Los primeros sospechosos eran los mensajes de Discord y la caché de miembros. Un banco de pruebas con 46 000 miembros simulados y 100 000 mensajes los descartó: la memoria no se movía. El mismo banco, con las consultas que el bot hace a la base de datos cada pocos segundos, sí la hacía crecer, pero solo con la versión exacta de Python del hosting (3.14.3):
+Los primeros sospechosos eran los mensajes de Discord y la caché de miembros. Un banco de pruebas con 46 000 miembros simulados y 100 000 mensajes los descartó: la memoria no se movía. Otra prueba, con las consultas que el bot hace a la base de datos cada pocos segundos, sí que crecía, pero solo con la versión exacta de Python del hosting (3.14.3):
 
 | 4000 consultas | Python 3.14.3 | Python 3.14.6 |
 |---|---|---|
