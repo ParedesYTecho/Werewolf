@@ -2,7 +2,7 @@
 
 [Back to README](../README.en.md) · [Español](caso-tecnico.md)
 
-Werewolf is a Discord bot for playing the social-deduction game Werewolf without a human narrator, with a web dashboard and a shared database. The source code is private. This page describes four real problems from the project, how they were handled, and which limits remain. It publishes no usage figures.
+Werewolf is a Discord bot for playing the social-deduction game Werewolf without a human narrator, with a web dashboard and a shared database. The source code is private. This page describes five real problems from the project, how they were handled, and which limits remain. It publishes no usage figures.
 
 ## Architecture in brief
 
@@ -46,6 +46,19 @@ The fix is to grant the bot that permission in the channel before locking it. If
 ## 4. Discord IDs and JavaScript
 
 Discord identifiers exceed the largest integer JavaScript can represent exactly (2^53). Parsing them with plain JSON rounds them and points at the wrong server or user. The dashboard handles those values as strings from read to write, with reads and writes that preserve the exact value.
+
+## 5. Memory that only went up
+
+On the hosting charts, the bot went from 226 to 478 MB in three days. The plan's limit is 512: once it gets there the process restarts and cuts off any game in progress.
+
+Discord messages and the member cache were the first suspects. A test bench with 46,000 simulated members and 100,000 messages ruled them out: memory did not move. Running the queries the bot sends to the database every few seconds did make it grow, but only on the exact Python version the host was using (3.14.3):
+
+| 4,000 queries | Python 3.14.3 | Python 3.14.6 |
+|---|---|---|
+| Memory at the start | 118 MB | 118 MB |
+| Memory at the end | 145 MB and rising | 121 MB, steady |
+
+Python 3.14 introduced an incremental garbage collector that its authors withdrew in 3.14.5 for this very reason. Each query leaves objects that point at one another, and that collector never got around to freeing them. The host was picking the version on its own; a file in the repository now pins it, and the automated checks use the same one.
 
 ## Testing and continuous integration
 
