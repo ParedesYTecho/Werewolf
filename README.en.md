@@ -5,7 +5,7 @@
 <p align="center"><i>The village sleeps. Suspicion wakes.</i></p>
 
 <p align="center">
-  <a href="https://discord.com/oauth2/authorize?client_id=1386739677729652888&scope=bot+applications.commands&permissions=2252074960251968"><b>Add to Discord</b></a>
+  <a href="https://discord.com/oauth2/authorize?client_id=1386739677729652888&scope=bot+applications.commands&permissions=2269667146296384"><b>Add to Discord</b></a>
   &nbsp;·&nbsp;
   <a href="https://werewolfdashboard.vercel.app/en">Website</a>
   &nbsp;·&nbsp;
@@ -67,7 +67,9 @@ This repository is the project's showcase. The source code is private.
 
 If you forget your role or lose the night menu, `/myrole` shows your role, the current phase and what you have to do. Only you can see it. If the menu for your action is still open you can reopen it from there; if the phase is over, it tells you so.
 
-Commands work as slash commands, by mentioning the bot, or with the `ww!` prefix, which each server can change. `/help` lists them all.
+Most commands work as slash commands, by mentioning the bot, or with the `ww!` prefix, which each server can change. `/help` lists them all.
+
+Anyone with **Manage Events** can plan a game in the dashboard and create the event with `/schedule` in a public Discord channel. About ten minutes before the game, the bot posts a reminder there and can mention up to 40 people who selected **Interested**. This does not reserve a seat. The host joins automatically if listed among the confirmed subscribers. Everyone else joins the lobby with its button or `/join`.
 
 ## Modes
 
@@ -83,6 +85,8 @@ The [role encyclopedia](https://werewolfdashboard.vercel.app/en/roles) covers th
 
 The [dashboard](https://werewolfdashboard.vercel.app/dashboard) signs in with Discord. You pick a server first, and you can star favorites or jump back to the last one you visited. For each server, everyone sees their summary, statistics, game history, achievements, leaderboard and profile. The history groups games by day, and each game has a summary built only from what was saved. When a duration is an estimate, it is marked with "≈" and left out of the averages. The look matches the website, with a night and a day mode.
 
+If your server tracks stats, open a finished game from your history or follow the link in Discord. Only server members can watch the replay of public events. Pause, adjust the speed or jump between rounds. If the record is incomplete, the summary is still available. In the [sample game](https://werewolfdashboard.vercel.app/en/partida/ejemplo) you can also reveal the fictional players’ roles and night actions.
+
 Server admins also see the server's summary, statistics, reports and audit log, and can change settings from the browser:
 
 - choose the game channel and a role that `/mention` pings when a game is about to start;
@@ -95,7 +99,7 @@ To manage roles, the bot's own role has to sit above the ones it assigns.
 
 ## Get started
 
-1. [Invite the bot](https://discord.com/oauth2/authorize?client_id=1386739677729652888&scope=bot+applications.commands&permissions=2252074960251968) to your server.
+1. [Invite the bot](https://discord.com/oauth2/authorize?client_id=1386739677729652888&scope=bot+applications.commands&permissions=2269667146296384) to your server.
 2. Type `/help` to see the commands.
 3. Open a game with `/start`.
 
@@ -109,6 +113,7 @@ It does not ask for Administrator.
 - **Manage messages, pin messages and add reactions.** To pin the lobby and the votes, and to answer some commands with a reaction.
 - **Mention @everyone, @here and all roles.** So that `/mention` can ping the configured role even if it is not mentionable.
 - **Send messages in threads.** In case a game is played in a thread.
+- **Create Events.** For scheduling games with `/schedule`. If the bot is already on your server, check this permission before scheduling the first game.
 
 For the `ww!` prefix, the bot uses the privileged *Message Content* intent. It reads the text only to recognise commands and does not store it.
 
