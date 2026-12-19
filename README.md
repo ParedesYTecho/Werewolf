@@ -5,7 +5,7 @@
 <p align="center"><i>El pueblo duerme. La sospecha despierta.</i></p>
 
 <p align="center">
-  <a href="https://discord.com/oauth2/authorize?client_id=1386739677729652888&scope=bot+applications.commands&permissions=2252074960251968"><b>Añadir a Discord</b></a>
+  <a href="https://discord.com/oauth2/authorize?client_id=1386739677729652888&scope=bot+applications.commands&permissions=2269667146296384"><b>Añadir a Discord</b></a>
   &nbsp;·&nbsp;
   <a href="https://werewolfdashboard.vercel.app">Web</a>
   &nbsp;·&nbsp;
@@ -67,7 +67,9 @@ Este repositorio es su escaparate. El código fuente es privado.
 
 Si no recuerdas tu rol o se te perdió el menú de la noche, `/myrole` te muestra tu rol, la fase en curso y lo que te toca hacer. Solo lo ves tú. Si el menú de tu acción sigue abierto, desde ahí puedes volver a abrirlo; si la fase ya terminó, te lo dice.
 
-Los comandos funcionan como comandos de barra (`/`), con mención al bot o con el prefijo `ww!`, que cada servidor puede cambiar. `/help` muestra la lista completa.
+La mayoría de los comandos funcionan como comandos de barra (`/`), con mención al bot o con el prefijo `ww!`, que cada servidor puede cambiar. `/help` muestra la lista completa.
+
+Para quedar otro día, quien tenga **Gestionar eventos** puede preparar la cita en el panel y crear el evento con `/schedule` en un canal público de Discord. Unos diez minutos antes, el bot avisa en el canal y puede mencionar a un máximo de 40 personas que marcaron «Me interesa». Esa opción no reserva plaza. El anfitrión entra automáticamente si figura entre los interesados confirmados. Los demás se unen al lobby con el botón o con `/join`.
 
 ## Modos
 
@@ -83,6 +85,8 @@ La [enciclopedia de roles](https://werewolfdashboard.vercel.app/roles) explica l
 
 El [dashboard](https://werewolfdashboard.vercel.app/dashboard) usa el inicio de sesión de Discord. Al entrar eliges servidor; puedes marcar favoritos y volver de un clic al último que visitaste. Cada persona ve, por servidor, su resumen, estadísticas, historial de partidas, logros, clasificación y perfil. El historial agrupa las partidas por día y cada una tiene su resumen, hecho solo con lo que quedó guardado. Cuando una duración es una estimación, se marca con «≈» y no cuenta en las medias. El diseño es el mismo de la web, con modo noche y día.
 
+Si tu servidor guarda estadísticas, abre una partida terminada desde el historial o desde el enlace de Discord. Solo los miembros del servidor pueden ver la repetición de los sucesos públicos. Puedes pausar, cambiar la velocidad o saltar de ronda. Cuando faltan datos, tienes el resumen. En la [partida de ejemplo](https://werewolfdashboard.vercel.app/partida/ejemplo) también puedes descubrir los roles y las acciones nocturnas de jugadores ficticios.
+
 Quien administra un servidor ve además su resumen, estadísticas, reportes y registro de auditoría, y puede cambiar los ajustes desde el navegador:
 
 - elegir el canal de las partidas y un rol de aviso que `/mention` llama a jugar;
@@ -95,7 +99,7 @@ Para gestionar roles, el rol del bot tiene que estar por encima de los roles que
 
 ## Empezar
 
-1. [Invita el bot](https://discord.com/oauth2/authorize?client_id=1386739677729652888&scope=bot+applications.commands&permissions=2252074960251968) a tu servidor.
+1. [Invita el bot](https://discord.com/oauth2/authorize?client_id=1386739677729652888&scope=bot+applications.commands&permissions=2269667146296384) a tu servidor.
 2. Escribe `/help` para ver los comandos.
 3. Abre una partida con `/start`.
 
@@ -109,6 +113,7 @@ No pide permiso de Administrador.
 - **Gestionar mensajes, fijar mensajes y añadir reacciones.** Para fijar el lobby y las votaciones y responder con una reacción a algunos comandos.
 - **Mencionar @everyone, @here y todos los roles.** Para que `/mention` pueda avisar al rol configurado aunque no sea mencionable.
 - **Enviar mensajes en hilos.** Por si se juega en un hilo.
+- **Crear eventos.** Para programar partidas con `/schedule`. Si ya tenías el bot, comprueba este permiso antes de programar la primera.
 
 Para que funcione el prefijo `ww!`, el bot usa la intent privilegiada de contenido de mensajes (*Message Content*). Solo lee el texto para reconocer comandos y no lo guarda.
 
