@@ -114,6 +114,16 @@ The [encyclopedia](https://werewolfdashboard.vercel.app/en/roles) covers the 28 
 
 You sign in to the [dashboard](https://werewolfdashboard.vercel.app/dashboard) with your Discord account. For each server it has your statistics, your achievements, the leaderboard and the game history. You can watch finished games again step by step; the replay shows only what was public, and only members of the server can see it. If a game is missing data, its summary is still there.
 
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/dashboard/resumen-movil-dia-en.jpg">
+    <source media="(max-width: 600px)" srcset="assets/dashboard/resumen-movil-noche-en.jpg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/dashboard/resumen-dia-en.jpg">
+    <img src="assets/dashboard/resumen-noche-en.jpg" alt="Server overview in the dashboard: games, average duration, open reports, configuration status and wins for each side by deck" width="100%">
+  </picture>
+  <br><sub>The overview a server admin sees.</sub>
+</p>
+
 Server admins change the settings there, without commands:
 
 - the bot's language, the game channel and the role that `/mention` pings;
