@@ -18,7 +18,9 @@
   <a href="README.md">Español</a>
 </p>
 
-Werewolf is a Discord bot for playing Werewolf without anyone having to narrate. It deals the roles in private, runs night and day in a channel on your server, counts the votes and saves the result. You can play in English or Spanish. The source code is private; this repository presents the project.
+Werewolf is a Discord bot for playing Werewolf without anyone having to narrate. A few players are secretly werewolves and attack at night; by day, the village argues and votes to find them.
+
+The bot deals the roles in private, runs night and day in a channel on your server, counts the votes and saves the result. You can play in English or Spanish. The source code is private; this repository presents the project.
 
 <p align="center">
   <a href="https://werewolfdashboard.vercel.app/en/partida/ejemplo"><picture>
@@ -34,7 +36,7 @@ Werewolf is a Discord bot for playing Werewolf without anyone having to narrate.
 
 1. [Add the bot](https://discord.com/oauth2/authorize?client_id=1386739677729652888&scope=bot+applications.commands&permissions=2269667146296384) to your server.
 2. Type `/start` in the channel where you want to play. Everyone else joins the lobby with the button or `/join`.
-3. Once you are all in, whoever opened the lobby presses "Start game".
+3. With at least 5 players (3 for One Night), whoever opened the lobby presses "Start game". If nobody does, it starts on its own after 5 minutes; without enough players, it is cancelled.
 
 In Ranked and Casual, everyone needs to have direct messages open. That is how the roles arrive, and anyone who cannot receive theirs is out of that game.
 
@@ -54,7 +56,7 @@ It does not ask for Administrator.
 - **Send messages in threads.** In case a game is played in a thread.
 - **Create Events.** For scheduling games with `/schedule`. If the bot is already on your server, check this permission before scheduling the first game.
 
-The `ww!` prefix needs the privileged *Message Content* intent. The bot reads the text only to recognise commands and does not store it.
+The `ww!` prefix needs the bot to be able to read message content (Discord's *Message Content* option). It uses it to recognise commands and does not store the text. Whatever a werewolf writes to the bot by direct message at night is passed on to their pack, and is not stored either.
 
 If the game channel has its own permissions, for example because it is private, give the bot's role access to it.
 </details>
@@ -62,7 +64,7 @@ If the game channel has its own permissions, for example because it is private, 
 <details>
 <summary>What data does it keep?</summary>
 
-Discord identifiers (user, server, channels and roles), the public name shown in the rankings, game statistics and each server's settings. It does not keep chat messages. If an admin turns on the UnbelievaBoat economy, its token is stored encrypted.
+Your Discord ID and name, what happens in each game (roles, votes and result), each server's settings with its channels and roles, the reports you send and a few days of technical logs. It does not keep what you write in chat. If an admin turns on the UnbelievaBoat economy, its token is stored encrypted.
 
 Details are in the [privacy policy](https://werewolfdashboard.vercel.app/en/privacy) and the [terms](https://werewolfdashboard.vercel.app/en/terms). To have your data deleted, or for any question, use the contact on the [website](https://werewolfdashboard.vercel.app/en).
 </details>
@@ -70,14 +72,14 @@ Details are in the [privacy policy](https://werewolfdashboard.vercel.app/en/priv
 <details>
 <summary>Can I schedule a game?</summary>
 
-Yes. With the **Manage Events** permission, `/schedule` creates the Discord event. If you also manage the server, you can prepare the details in the dashboard. The channel has to be public. About ten minutes before the game, the bot posts a reminder there and can mention up to 40 people who selected "Interested". At the set time it opens the lobby.
+Yes. With the **Manage Events** permission, `/schedule` creates the Discord event. If you also manage the server, the dashboard helps you pick the time and the channel, and then you confirm in Discord with that command. The channel has to be public. About ten minutes before the game, the bot posts a reminder there and can mention up to 40 people who selected "Interested". At the set time it opens the lobby.
 
-Selecting "Interested" does not reserve a seat: you still have to join the lobby with the button or `/join`. Whoever scheduled the game does not have to if they selected it too.
+Selecting "Interested" does not reserve a seat: you still have to join the lobby with the button or `/join`. Whoever scheduled the game goes straight in if they selected it.
 </details>
 
 ## How a game works
 
-In Ranked and Casual, each player gets a role by direct message, and night and day alternate until one side wins. One Night lasts a single night, and you see your card with a button in the channel.
+In Ranked and Casual, each player gets a role by direct message, and night and day alternate until one side wins:
 
 <table>
   <tr>
@@ -85,18 +87,20 @@ In Ranked and Casual, each player gets a role by direct message, and night and d
     <td width="50%" align="center" valign="top"><img src="assets/partida/dia.png" alt="The sun rises behind the village church" width="100%"><br><b>Day</b><br>The village finds out who died and what role they had, then debates in the channel.</td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><img src="assets/partida/votacion.png" alt="Five villagers point at each other on top of a hill" width="100%"><br><b>Vote</b><br>The player with the most votes is eliminated and their role is revealed. If there is a tie, nobody dies.</td>
-    <td width="50%" align="center" valign="top"><img src="assets/partida/final.png" alt="Three villagers celebrate their win with torches" width="100%"><br><b>End</b><br>The first side to meet its goal wins.</td>
+    <td width="50%" align="center" valign="top"><img src="assets/partida/votacion.png" alt="Five villagers point at each other on top of a hill" width="100%"><br><b>Vote</b><br>The player with the most votes is eliminated and their role is revealed, unless their power saves them. If there is a tie, nobody dies.</td>
+    <td width="50%" align="center" valign="top"><img src="assets/partida/final.png" alt="Three villagers celebrate their win with torches" width="100%"><br><b>End</b><br>The village wins by getting rid of the werewolves. The werewolves win once they match the village in number.</td>
   </tr>
 </table>
 
 If you forget your role or lose the night menu, `/myrole` tells you who you are, which phase the game is in and what you have to do. Only you can see it.
 
+One Night is shorter: there is a single night, in which nobody dies, and you see your card by pressing a button in the channel.
+
 ## Modes
 
 | Mode | What changes |
 |---|---|
-| **Ranked**<br>5&nbsp;to&nbsp;20&nbsp;players | Counts towards the server ranking. Votes are always anonymous, and there can be coins for winning and roles for streaks. |
+| **Ranked**<br>5&nbsp;to&nbsp;20&nbsp;players | Counts towards the server ranking. Votes are always anonymous, and the server can reward players with coins and streak roles. |
 | **Casual**<br>5&nbsp;to&nbsp;20&nbsp;players | The same rules and the same deck, with nothing at stake. Anonymous voting is optional. |
 | **One&nbsp;Night**<br>3&nbsp;to&nbsp;10&nbsp;players | One night, one debate and one secret vote, with its own roles. At the end the bot reveals who stole, who swapped cards and who voted for whom. |
 
@@ -112,16 +116,16 @@ The [encyclopedia](https://werewolfdashboard.vercel.app/en/roles) covers the 28 
 
 ## Dashboard
 
-You sign in to the [dashboard](https://werewolfdashboard.vercel.app/dashboard) with your Discord account. For each server it has your statistics, your achievements, the leaderboard and the game history. You can watch finished games again step by step; the replay shows only what was public, and only members of the server can see it. If a game is missing data, its summary is still there.
+You sign in to the [dashboard](https://werewolfdashboard.vercel.app/dashboard) with your Discord account. For each server you can see your statistics, your achievements, the leaderboard and the game history. You can watch finished games again step by step; the replay shows only what was public, and only members of the server can see it. If a game is missing data, its summary is still there.
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/dashboard/resumen-movil-dia-en.jpg">
-    <source media="(max-width: 600px)" srcset="assets/dashboard/resumen-movil-noche-en.jpg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/dashboard/resumen-dia-en.jpg">
-    <img src="assets/dashboard/resumen-noche-en.jpg" alt="Server overview in the dashboard: games, average duration, open reports, configuration status and wins for each side by deck" width="100%">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/dashboard/roles-movil-dia-en.jpg">
+    <source media="(max-width: 600px)" srcset="assets/dashboard/roles-movil-noche-en.jpg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/dashboard/roles-dia-en.jpg">
+    <img src="assets/dashboard/roles-noche-en.jpg" alt="Server statistics in the dashboard: win rate and games played for each role in Ranked" width="100%">
   </picture>
-  <br><sub>The overview a server admin sees.</sub>
+  <br><sub>A server's statistics: how often each role wins and how many games it has.</sub>
 </p>
 
 Server admins change the settings there, without commands:
@@ -129,7 +133,7 @@ Server admins change the settings there, without commands:
 - the bot's language, the game channel and the role that `/mention` pings;
 - a "Playing" role during the game and roles for win streaks;
 - muting eliminated players and also locking the channel at night (it always locks during the vote);
-- UnbelievaBoat coins for the winners of Ranked games.
+- coins from UnbelievaBoat, an economy bot, for the winners of Ranked games.
 
 For the bot to give out a role, its own role has to be higher in the server's list.
 
@@ -137,6 +141,8 @@ For the bot to give out a role, its own role has to be higher in the server's li
 
 <p align="center">
   <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/diagrams/arquitectura-movil-light-en.svg">
+    <source media="(max-width: 600px)" srcset="assets/diagrams/arquitectura-movil-dark-en.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/diagrams/arquitectura-light-en.svg">
     <img src="assets/diagrams/arquitectura-dark-en.svg" alt="The bot, in Python, runs the games on Discord and stores the data in PostgreSQL. The website and dashboard, in Next.js, use that same database and Discord sign-in." width="600">
   </picture>
@@ -144,7 +150,6 @@ For the bot to give out a role, its own role has to be higher in the server's li
 
 - The bot is written in Python with discord.py. The website and dashboard use Next.js 16 and React 19.
 - Games are saved as they are played. If the bot restarts, it picks up from the last saved point.
-- If the bot cannot give a role or lock the channel, the game goes on and the failure is logged.
 - Every change goes through automated tests and a game simulation before it is released.
 
 The [case study](docs/technical-case.md) describes five real problems from the project, how they were solved and which limits remain.
