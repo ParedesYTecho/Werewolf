@@ -2,7 +2,7 @@
 
 [Volver al README](../README.md) · [English](technical-case.md)
 
-Werewolf es un bot de Discord para jugar a Hombres Lobo sin narrador, con un dashboard web y una base de datos compartida. El código es privado. Este texto cuenta cinco problemas reales del proyecto, cómo se abordaron y qué límites quedan. No publica cifras de uso.
+Werewolf es un bot de Discord para jugar a Hombres Lobo sin narrador, con un dashboard web y una base de datos compartida. El código es privado. Este texto cuenta cinco problemas reales del proyecto, cómo se abordaron y qué límites quedan.
 
 ## Arquitectura en pocas líneas
 
@@ -14,7 +14,7 @@ Werewolf es un bot de Discord para jugar a Hombres Lobo sin narrador, con un das
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="../assets/diagrams/arquitectura-light-es.svg">
-    <img src="../assets/diagrams/arquitectura-dark-es.svg" alt="Arquitectura: Discord y el bot (Render) se comunican; el bot y el dashboard (Vercel) comparten la base de datos de Supabase; el dashboard usa el inicio de sesión de Discord." width="100%">
+    <img src="../assets/diagrams/arquitectura-dark-es.svg" alt="El bot, en Python, juega las partidas en Discord y guarda los datos en PostgreSQL. La web y el dashboard, en Next.js, usan esa misma base de datos y el inicio de sesión de Discord." width="600">
   </picture>
 </p>
 
@@ -39,7 +39,7 @@ La solución es concederle ese permiso en el canal antes de cerrarlo. Si Discord
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="../assets/diagrams/canal-light-es.svg">
-    <img src="../assets/diagrams/canal-dark-es.svg" alt="Cierre del canal: el bot se concede permiso para escribir antes de cerrarlo; si Discord lo rechaza, el canal queda abierto." width="100%">
+    <img src="../assets/diagrams/canal-dark-es.svg" alt="Cierre del canal: el bot se concede permiso para escribir antes de cerrarlo; si Discord lo rechaza, el canal queda abierto." width="600">
   </picture>
 </p>
 
@@ -49,7 +49,7 @@ Los identificadores de Discord superan el mayor entero que JavaScript representa
 
 ## 5. Una memoria que solo crecía
 
-En los gráficos del hosting, el bot pasó de 226 a 478 MB en tres días. El límite del plan son 512: al llegar ahí, el proceso se reinicia y corta la partida que haya en marcha.
+En los gráficos del hosting, el bot pasó de 226 a 478 MB en tres días. El límite del plan son 512: al llegar ahí, el proceso se reinicia e interrumpe las partidas en marcha.
 
 Los primeros sospechosos eran los mensajes de Discord y la caché de miembros. Un banco de pruebas con 46 000 miembros simulados y 100 000 mensajes los descartó: la memoria no se movía. Otra prueba, con las consultas que el bot hace a la base de datos cada pocos segundos, sí que crecía, pero solo con la versión exacta de Python del hosting (3.14.3):
 
@@ -62,7 +62,7 @@ Python 3.14 estrenó un recolector de basura incremental que sus autores retirar
 
 ## Pruebas e integración continua
 
-Cada cambio entra mediante una pull request. Un flujo de GitHub Actions comprueba la sintaxis, importa el bot (lo que registra todos los comandos), ejecuta la batería de tests y lanza una simulación Monte Carlo. Superarlo es requisito para fusionar. Los defectos confirmados llevan su test de regresión. Así quedó corregido, por ejemplo, que el guardado de partidas sumara puntos y logros a Casual y One Night, que no puntúan, y que el bot pisara con una copia antigua un ajuste recién guardado desde el dashboard: ahora cada escritura comprueba una revisión de la configuración y reintenta si alguien escribió antes.
+Cada cambio entra mediante una pull request. Un flujo de GitHub Actions comprueba la sintaxis, importa el bot (lo que registra todos los comandos), ejecuta la batería de tests y lanza una simulación Monte Carlo. Superarlo es requisito para fusionar. Los defectos confirmados llevan su test de regresión. Dos ejemplos: el guardado de partidas sumaba puntos y logros en Casual y One Night, que no puntúan, y el bot podía pisar con una copia antigua un ajuste recién guardado desde el dashboard. Ahora cada escritura de los ajustes comprueba una revisión de la configuración y reintenta si alguien escribió antes.
 
 Las reglas del reglamento están escritas como pruebas. Para saber si esas pruebas sirven, una herramienta cambia cada regla a propósito y comprueba que alguna prueba falla. Otra batería genera noches al azar y verifica que el resultado cumple siempre las mismas condiciones. El día y la votación del modo clásico se prueban de extremo a extremo con el menú de voto real, y hay pruebas con dos partidas a la vez para comprobar que no se mezclan. Las consultas y restricciones de la base de datos se prueban contra un PostgreSQL que corre en memoria.
 
