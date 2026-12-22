@@ -114,6 +114,16 @@ La [enciclopedia](https://werewolfdashboard.vercel.app/roles) explica los 28 rol
 
 Al [dashboard](https://werewolfdashboard.vercel.app/dashboard) se entra con la cuenta de Discord. Ahí tienes, servidor por servidor, tus estadísticas, tus logros, la clasificación y el historial. Las partidas terminadas se pueden volver a ver paso a paso; la repetición enseña solo lo que fue público y solo la ven los miembros del servidor. Si a una partida le faltan datos, queda su resumen.
 
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/dashboard/resumen-movil-dia-es.jpg">
+    <source media="(max-width: 600px)" srcset="assets/dashboard/resumen-movil-noche-es.jpg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/dashboard/resumen-dia-es.jpg">
+    <img src="assets/dashboard/resumen-noche-es.jpg" alt="Resumen de un servidor en el dashboard: partidas, duración media, reportes abiertos, estado de los ajustes y victorias de cada bando según el reparto" width="100%">
+  </picture>
+  <br><sub>El resumen que ve quien administra un servidor.</sub>
+</p>
+
 Quien administra el servidor cambia ahí los ajustes, sin comandos:
 
 - el idioma del bot, el canal de las partidas y el rol al que avisa `/mention`;
