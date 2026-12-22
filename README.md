@@ -92,7 +92,7 @@ Si olvidas tu rol o pierdes el menú de la noche, `/myrole` te dice quién eres,
 |---|---|---|
 | **Ranked** | 5 a 20 | Cuenta para el ranking del servidor. El voto es siempre anónimo y puede haber premios por racha. |
 | **Casual** | 5 a 20 | Las mismas reglas y el mismo reparto, sin nada en juego. El voto anónimo es opcional. |
-| **One Night** | 3 a 10 | Una noche, un debate y un voto secreto, con roles propios. Al final el bot cuenta quién robó, quién cambió cartas y quién votó a quién. |
+| **One&nbsp;Night** | 3 a 10 | Una noche, un debate y un voto secreto, con roles propios. Al final el bot cuenta quién robó, quién cambió cartas y quién votó a quién. |
 
 ## Los 28 roles
 
