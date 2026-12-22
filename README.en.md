@@ -92,7 +92,7 @@ If you forget your role or lose the night menu, `/myrole` tells you who you are,
 |---|---|---|
 | **Ranked** | 5 to 20 | Counts towards the server ranking. Votes are always anonymous and there can be streak rewards. |
 | **Casual** | 5 to 20 | The same rules and the same deck, with nothing at stake. Anonymous voting is optional. |
-| **One Night** | 3 to 10 | One night, one debate and one secret vote, with its own roles. At the end the bot tells who stole, who swapped cards and who voted for whom. |
+| **One&nbsp;Night** | 3 to 10 | One night, one debate and one secret vote, with its own roles. At the end the bot tells who stole, who swapped cards and who voted for whom. |
 
 ## The 28 roles
 
