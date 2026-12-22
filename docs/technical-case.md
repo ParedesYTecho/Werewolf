@@ -1,4 +1,4 @@
-# Technical case: Werewolf
+# Case study: Werewolf
 
 [Back to README](../README.en.md) · [Español](caso-tecnico.md)
 
@@ -49,7 +49,7 @@ Discord identifiers exceed the largest integer JavaScript can represent exactly 
 
 ## 5. Memory that only went up
 
-On the hosting charts, the bot went from 226 to 478 MB in three days. The plan's limit is 512: once it gets there the process restarts and cuts off any game in progress.
+On the hosting charts, the bot went from 226 to 478 MB in three days. The plan's limit is 512: once it gets there the process restarts and interrupts any game in progress.
 
 Discord messages and the member cache were the first suspects. A test bench with 46,000 simulated members and 100,000 messages ruled them out: memory did not move. Running the queries the bot sends to the database every few seconds did make it grow, but only on the exact Python version the host was using (3.14.3):
 
