@@ -38,7 +38,7 @@ Werewolf es un bot de Discord para jugar a Hombres Lobo sin que nadie haga de na
 
 En Ranked y Casual, tened abiertos los mensajes privados. El rol llega por ahí, y quien no pueda recibirlo se queda fuera de esa partida.
 
-El bot empieza en el idioma de tu servidor de Discord, español o inglés, y se cambia con `/setup` o en el dashboard. Para que solo se juegue en un canal, un administrador puede fijarlo con `/channel`.
+El bot empieza en español si tu servidor de Discord está en español, y en inglés si no. El idioma se cambia con `/setup` o en el dashboard. Para que solo se juegue en un canal, un administrador puede fijarlo con `/channel`.
 
 `/help` enseña todos los comandos. La mayoría funciona también mencionando al bot o con el prefijo `ww!`, que cada servidor puede cambiar.
 
@@ -96,9 +96,9 @@ Si olvidas tu rol o pierdes el menú de la noche, `/myrole` te dice quién eres,
 
 | Modo | Qué cambia |
 |---|---|
-| **Ranked**<br>5 a 20 jugadores | Cuenta para el ranking del servidor. El voto es siempre anónimo y puede haber monedas por ganar y roles por racha. |
-| **Casual**<br>5 a 20 jugadores | Las mismas reglas y el mismo reparto, sin nada en juego. El voto anónimo es opcional. |
-| **One&nbsp;Night**<br>3 a 10 jugadores | Una noche, un debate y un voto secreto, con roles propios. Al final el bot cuenta quién robó, quién cambió cartas y quién votó a quién. |
+| **Ranked**<br>5&nbsp;a&nbsp;20&nbsp;jugadores | Cuenta para el ranking del servidor. El voto es siempre anónimo y puede haber monedas por ganar y roles por racha. |
+| **Casual**<br>5&nbsp;a&nbsp;20&nbsp;jugadores | Las mismas reglas y el mismo reparto, sin nada en juego. El voto anónimo es opcional. |
+| **One&nbsp;Night**<br>3&nbsp;a&nbsp;10&nbsp;jugadores | Una noche, un debate y un voto secreto, con roles propios. Al final el bot cuenta quién robó, quién cambió cartas y quién votó a quién. |
 
 ## Los 28 roles
 

@@ -38,7 +38,7 @@ Werewolf is a Discord bot for playing Werewolf without anyone having to narrate.
 
 In Ranked and Casual, everyone needs to have direct messages open. That is how the roles arrive, and anyone who cannot receive theirs is out of that game.
 
-The bot starts in Spanish if your Discord server is in Spanish, and in English otherwise. You can change it with `/setup` or in the dashboard. To keep games in one channel, an administrator can set it with `/channel`.
+The bot starts in Spanish if your Discord server is in Spanish, and in English otherwise. You can change the language with `/setup` or in the dashboard. To keep games in one channel, an administrator can set it with `/channel`.
 
 `/help` lists every command. Most of them also work by mentioning the bot or with the `ww!` prefix, which each server can change.
 
@@ -96,9 +96,9 @@ If you forget your role or lose the night menu, `/myrole` tells you who you are,
 
 | Mode | What changes |
 |---|---|
-| **Ranked**<br>5 to 20 players | Counts towards the server ranking. Votes are always anonymous, and there can be coins for winning and roles for streaks. |
-| **Casual**<br>5 to 20 players | The same rules and the same deck, with nothing at stake. Anonymous voting is optional. |
-| **One&nbsp;Night**<br>3 to 10 players | One night, one debate and one secret vote, with its own roles. At the end the bot reveals who stole, who swapped cards and who voted for whom. |
+| **Ranked**<br>5&nbsp;to&nbsp;20&nbsp;players | Counts towards the server ranking. Votes are always anonymous, and there can be coins for winning and roles for streaks. |
+| **Casual**<br>5&nbsp;to&nbsp;20&nbsp;players | The same rules and the same deck, with nothing at stake. Anonymous voting is optional. |
+| **One&nbsp;Night**<br>3&nbsp;to&nbsp;10&nbsp;players | One night, one debate and one secret vote, with its own roles. At the end the bot reveals who stole, who swapped cards and who voted for whom. |
 
 ## The 28 roles
 
