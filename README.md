@@ -18,21 +18,27 @@
   <a href="README.en.md">English</a>
 </p>
 
-Werewolf es un bot de Discord para jugar a Hombres Lobo sin que nadie haga de narrador. Reparte los roles por mensaje privado, dirige la noche y el día en un canal de tu servidor, cuenta los votos y guarda el resultado. Se juega en español o en inglés.
+Werewolf es un bot de Discord para jugar a Hombres Lobo sin que nadie haga de narrador. Reparte los roles en privado, dirige la noche y el día en un canal de tu servidor, cuenta los votos y guarda el resultado. Se juega en español o en inglés. El código fuente es privado; este repositorio presenta el proyecto.
 
 <p align="center">
   <a href="https://werewolfdashboard.vercel.app/partida/ejemplo"><picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/partida/repeticion-movil-dia-es.gif">
+    <source media="(max-width: 600px)" srcset="assets/partida/repeticion-movil-noche-es.gif">
     <source media="(prefers-color-scheme: light)" srcset="assets/partida/repeticion-dia-es.gif">
     <img src="assets/partida/repeticion-noche-es.gif" alt="Repetición animada de una partida ficticia de ocho jugadores: dos noches, dos votaciones y victoria de la aldea" width="100%">
   </picture></a>
-  <br><sub>Repetición de una partida ficticia de ocho jugadores. <a href="https://werewolfdashboard.vercel.app/partida/ejemplo">Ábrela en la web</a> y avanza a tu ritmo.</sub>
+  <br><sub>Se juega en Discord. Esto es una partida ficticia repetida en la web, con los roles a la vista. <a href="https://werewolfdashboard.vercel.app/partida/ejemplo">Ábrela</a> y avanza a tu ritmo.</sub>
 </p>
 
 ## Empezar
 
 1. [Añade el bot](https://discord.com/oauth2/authorize?client_id=1386739677729652888&scope=bot+applications.commands&permissions=2269667146296384) a tu servidor.
-2. Elige con `/channel` el canal donde se va a jugar.
-3. Abre una sala con `/start`. Los demás entran con el botón o con `/join`.
+2. Escribe `/start` en el canal donde queráis jugar. Los demás entran en la sala con el botón o con `/join`.
+3. Cuando estéis todos, quien abrió la sala pulsa «Iniciar partida».
+
+En Ranked y Casual, tened abiertos los mensajes privados. El rol llega por ahí, y quien no pueda recibirlo se queda fuera de esa partida.
+
+El bot empieza en el idioma de tu servidor de Discord, español o inglés, y se cambia con `/setup` o en el dashboard. Para que solo se juegue en un canal, un administrador puede fijarlo con `/channel`.
 
 `/help` enseña todos los comandos. La mayoría funciona también mencionando al bot o con el prefijo `ww!`, que cada servidor puede cambiar.
 
@@ -64,22 +70,22 @@ El detalle está en la [política de privacidad](https://werewolfdashboard.verce
 <details>
 <summary>¿Se puede dejar una partida programada?</summary>
 
-Sí. Quien tenga el permiso **Gestionar eventos** puede preparar la cita en el dashboard y crear el evento de Discord con `/schedule`. Unos diez minutos antes, el bot avisa en el canal, que tiene que ser público, y puede mencionar a un máximo de 40 personas que marcaron «Me interesa».
+Sí. Con el permiso **Gestionar eventos**, `/schedule` crea el evento de Discord. Si además administras el servidor, puedes preparar los datos en el dashboard. El canal tiene que ser público. Unos diez minutos antes, el bot avisa allí y puede mencionar a un máximo de 40 personas que marcaron «Me interesa». A la hora prevista abre la sala.
 
-Marcar «Me interesa» no reserva plaza: hay que entrar en la sala con el botón o con `/join`. El anfitrión entra solo si figura entre los interesados.
+Marcar «Me interesa» no reserva plaza: hay que entrar en la sala con el botón o con `/join`. Quien programó la partida no tiene que hacerlo si también lo marcó.
 </details>
 
 ## Cómo es una partida
 
-Cada jugador recibe su rol por mensaje privado. Después, la noche y el día se alternan hasta que gana un bando.
+En Ranked y Casual, cada jugador recibe su rol por mensaje privado, y la noche y el día se alternan hasta que gana un bando. One Night se juega en una sola noche y la carta se ve con un botón en el canal.
 
 <table>
   <tr>
     <td width="50%" align="center" valign="top"><img src="assets/partida/noche.png" alt="Un lobo aúlla sobre una roca ante la luna llena" width="100%"><br><b>Noche</b><br>Los roles con poder actúan por privado: investigan, protegen o atacan.</td>
-    <td width="50%" align="center" valign="top"><img src="assets/partida/dia.png" alt="Amanece detrás de la iglesia del pueblo" width="100%"><br><b>Día</b><br>El pueblo descubre quién ha muerto y debate en el canal.</td>
+    <td width="50%" align="center" valign="top"><img src="assets/partida/dia.png" alt="Amanece detrás de la iglesia del pueblo" width="100%"><br><b>Día</b><br>El pueblo descubre quién ha muerto y qué rol tenía, y debate en el canal.</td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><img src="assets/partida/votacion.png" alt="Cinco vecinos se señalan unos a otros en lo alto de una colina" width="100%"><br><b>Votación</b><br>Todos votan a quién eliminar. Cuando cae, se sabe qué rol tenía.</td>
+    <td width="50%" align="center" valign="top"><img src="assets/partida/votacion.png" alt="Cinco vecinos se señalan unos a otros en lo alto de una colina" width="100%"><br><b>Votación</b><br>El más votado queda eliminado y se descubre su rol. Si hay empate, no muere nadie.</td>
     <td width="50%" align="center" valign="top"><img src="assets/partida/final.png" alt="Tres aldeanos celebran la victoria con antorchas" width="100%"><br><b>Final</b><br>Gana el primer bando que cumple su objetivo.</td>
   </tr>
 </table>
@@ -88,11 +94,11 @@ Si olvidas tu rol o pierdes el menú de la noche, `/myrole` te dice quién eres,
 
 ## Modos
 
-| Modo | Jugadores | Qué cambia |
-|---|---|---|
-| **Ranked** | 5 a 20 | Cuenta para el ranking del servidor. El voto es siempre anónimo y puede haber premios por racha. |
-| **Casual** | 5 a 20 | Las mismas reglas y el mismo reparto, sin nada en juego. El voto anónimo es opcional. |
-| **One&nbsp;Night** | 3 a 10 | Una noche, un debate y un voto secreto, con roles propios. Al final el bot cuenta quién robó, quién cambió cartas y quién votó a quién. |
+| Modo | Qué cambia |
+|---|---|
+| **Ranked**<br>5 a 20 jugadores | Cuenta para el ranking del servidor. El voto es siempre anónimo y puede haber monedas por ganar y roles por racha. |
+| **Casual**<br>5 a 20 jugadores | Las mismas reglas y el mismo reparto, sin nada en juego. El voto anónimo es opcional. |
+| **One&nbsp;Night**<br>3 a 10 jugadores | Una noche, un debate y un voto secreto, con roles propios. Al final el bot cuenta quién robó, quién cambió cartas y quién votó a quién. |
 
 ## Los 28 roles
 
@@ -100,20 +106,20 @@ Si olvidas tu rol o pierdes el menú de la noche, `/myrole` te dice quién eres,
   <a href="https://werewolfdashboard.vercel.app/roles"><img src="assets/roles/retratos.png" alt="Retratos en pixel art de los 28 roles: la manada, los que van por su cuenta y la aldea" width="100%"></a>
 </p>
 
-Son 22 de la aldea, 4 de la manada y 2 que van por su cuenta. El bot arma el mazo según cuántos seáis, así que no salen todos en cada partida.
+Los cuatro primeros son la manada. Los dos siguientes, el Lobo Blanco y el Curtidor, van cada uno por su cuenta, y los otros 22 son de la aldea. El bot arma el mazo según cuántos seáis, así que no salen todos en cada partida.
 
 La [enciclopedia](https://werewolfdashboard.vercel.app/roles) explica los 28 roles clásicos y los 11 de One Night, cada uno con un consejo. En [Meta y balance](https://werewolfdashboard.vercel.app/meta) se ve con qué frecuencia sale cada rol según el tamaño de la mesa.
 
 ## Dashboard
 
-Al [dashboard](https://werewolfdashboard.vercel.app/dashboard) se entra con la cuenta de Discord. Ahí tienes, servidor por servidor, tus estadísticas, tus logros, la clasificación y el historial. Las partidas terminadas se pueden volver a ver paso a paso; la repetición enseña solo lo que fue público y solo la ven los miembros del servidor.
+Al [dashboard](https://werewolfdashboard.vercel.app/dashboard) se entra con la cuenta de Discord. Ahí tienes, servidor por servidor, tus estadísticas, tus logros, la clasificación y el historial. Las partidas terminadas se pueden volver a ver paso a paso; la repetición enseña solo lo que fue público y solo la ven los miembros del servidor. Si a una partida le faltan datos, queda su resumen.
 
 Quien administra el servidor cambia ahí los ajustes, sin comandos:
 
-- el canal de las partidas y el rol al que avisa `/mention`;
+- el idioma del bot, el canal de las partidas y el rol al que avisa `/mention`;
 - un rol «Jugando» durante la partida y roles por racha de victorias;
-- silenciar a los eliminados y cerrar el canal mientras se vota o durante la noche;
-- monedas de UnbelievaBoat como recompensa.
+- silenciar a los eliminados y cerrar el canal también de noche (durante la votación se cierra siempre);
+- monedas de UnbelievaBoat para quien gane en Ranked.
 
 Para que el bot pueda dar un rol, el suyo tiene que estar por encima en la lista del servidor.
 
@@ -128,12 +134,12 @@ Para que el bot pueda dar un rol, el suyo tiene que estar por encima en la lista
 
 - El bot está escrito en Python con discord.py. La web y el dashboard, en Next.js 16 y React 19.
 - La partida se guarda mientras se juega. Si el bot se reinicia, sigue desde el último punto guardado.
-- Si al bot le falta un permiso en Discord, la partida continúa y el fallo queda registrado.
+- Si el bot no puede dar un rol o cerrar el canal, la partida continúa y el fallo queda registrado.
 - Cada cambio pasa pruebas automáticas y una simulación de partidas antes de publicarse.
 
 El [caso técnico](docs/caso-tecnico.md) cuenta cinco problemas reales del proyecto, cómo se resolvieron y qué límites quedan.
 
-El código fuente es privado; este repositorio presenta el proyecto. Las novedades de cada versión están en el [historial de cambios](https://werewolfdashboard.vercel.app/cambios), y el [estado del servicio](https://werewolfdashboard.vercel.app/estado) dice si el bot, la base de datos y la web responden.
+Las novedades de cada versión están en el [historial de cambios](https://werewolfdashboard.vercel.app/cambios), y el [estado del servicio](https://werewolfdashboard.vercel.app/estado) dice si el bot, la base de datos y la web responden.
 
 <p align="center">
   <img src="assets/brand/app-icon.png" width="56" alt="Icono de Werewolf: lobo aullando ante la luna llena"><br>
