@@ -2,7 +2,7 @@
 
 [Back to README](../README.en.md) · [Español](caso-tecnico.md)
 
-Werewolf is a Discord bot for playing the social-deduction game Werewolf without a human narrator, with a web dashboard and a shared database. The source code is private. This page describes five real problems from the project, how they were handled, and which limits remain. It publishes no usage figures.
+Werewolf is a Discord bot for playing the social-deduction game Werewolf without a human narrator, with a web dashboard and a shared database. The source code is private. This page describes five real problems from the project, how they were handled, and which limits remain.
 
 ## Architecture in brief
 
@@ -14,7 +14,7 @@ Werewolf is a Discord bot for playing the social-deduction game Werewolf without
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="../assets/diagrams/arquitectura-light-en.svg">
-    <img src="../assets/diagrams/arquitectura-dark-en.svg" alt="Architecture: Discord and the bot (Render) talk to each other; the bot and the dashboard (Vercel) share the Supabase database; the dashboard uses Discord sign-in." width="100%">
+    <img src="../assets/diagrams/arquitectura-dark-en.svg" alt="The bot, in Python, runs the games on Discord and stores the data in PostgreSQL. The website and dashboard, in Next.js, use that same database and Discord sign-in." width="600">
   </picture>
 </p>
 
@@ -39,7 +39,7 @@ The fix is to grant the bot that permission in the channel before locking it. If
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="../assets/diagrams/canal-light-en.svg">
-    <img src="../assets/diagrams/canal-dark-en.svg" alt="Channel lock: the bot grants itself permission to write before locking; if Discord refuses, the channel stays open." width="100%">
+    <img src="../assets/diagrams/canal-dark-en.svg" alt="Channel lock: the bot grants itself permission to write before locking; if Discord refuses, the channel stays open." width="600">
   </picture>
 </p>
 

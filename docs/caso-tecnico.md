@@ -2,7 +2,7 @@
 
 [Volver al README](../README.md) · [English](technical-case.md)
 
-Werewolf es un bot de Discord para jugar a Hombres Lobo sin narrador, con un dashboard web y una base de datos compartida. El código es privado. Este texto cuenta cinco problemas reales del proyecto, cómo se abordaron y qué límites quedan. No publica cifras de uso.
+Werewolf es un bot de Discord para jugar a Hombres Lobo sin narrador, con un dashboard web y una base de datos compartida. El código es privado. Este texto cuenta cinco problemas reales del proyecto, cómo se abordaron y qué límites quedan.
 
 ## Arquitectura en pocas líneas
 
@@ -14,7 +14,7 @@ Werewolf es un bot de Discord para jugar a Hombres Lobo sin narrador, con un das
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="../assets/diagrams/arquitectura-light-es.svg">
-    <img src="../assets/diagrams/arquitectura-dark-es.svg" alt="Arquitectura: Discord y el bot (Render) se comunican; el bot y el dashboard (Vercel) comparten la base de datos de Supabase; el dashboard usa el inicio de sesión de Discord." width="100%">
+    <img src="../assets/diagrams/arquitectura-dark-es.svg" alt="El bot, en Python, juega las partidas en Discord y guarda los datos en PostgreSQL. La web y el dashboard, en Next.js, usan esa misma base de datos y el inicio de sesión de Discord." width="600">
   </picture>
 </p>
 
@@ -39,7 +39,7 @@ La solución es concederle ese permiso en el canal antes de cerrarlo. Si Discord
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="../assets/diagrams/canal-light-es.svg">
-    <img src="../assets/diagrams/canal-dark-es.svg" alt="Cierre del canal: el bot se concede permiso para escribir antes de cerrarlo; si Discord lo rechaza, el canal queda abierto." width="100%">
+    <img src="../assets/diagrams/canal-dark-es.svg" alt="Cierre del canal: el bot se concede permiso para escribir antes de cerrarlo; si Discord lo rechaza, el canal queda abierto." width="600">
   </picture>
 </p>
 
